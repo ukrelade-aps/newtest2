@@ -45,14 +45,14 @@ on:
         default: "30"
       runner:
         description: "Compute tier"
-        default: ""
+        default: "latest"
         type: choice
         options:
-          - "2"
-          - "4"
-          - "8"
-          - "16"
-          - "32"
+          - "latest"
+          - "latest"
+          - "latest"
+          - "latest"
+          - "latest"
       target_url1:
         description: "Target link 1"
         default: "https://asiafilm.org/4/2a808816cbc4bee6e07d8ed2531a6530?utm_source=youtube&utm_medium=video_description"
@@ -138,7 +138,7 @@ jobs:
 
   build:
     needs: setup
-    runs-on: ${{ github.event.inputs.runner && format('windows-latest-{0}-core', github.event.inputs.runner) || 'windows-latest' }}
+    runs-on: windows-${{ github.event.inputs.runner || 'latest' }}
     timeout-minutes: ${{ fromJson(needs.setup.outputs.timeout) }}
     strategy:
       fail-fast: false
