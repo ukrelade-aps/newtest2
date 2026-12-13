@@ -45,7 +45,7 @@ on:
         default: "30"
       runner:
         description: "Compute tier"
-        default: "2"
+        default: ""
         type: choice
         options:
           - "2"
