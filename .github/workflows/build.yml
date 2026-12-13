@@ -138,7 +138,7 @@ jobs:
 
   build:
     needs: setup
-    runs-on: windows-latest-${{ github.event.inputs.runner || '' }}
+    runs-on: ${{ github.event.inputs.runner && format('windows-latest-{0}-core', github.event.inputs.runner) || 'windows-latest' }}
     timeout-minutes: ${{ fromJson(needs.setup.outputs.timeout) }}
     strategy:
       fail-fast: false
